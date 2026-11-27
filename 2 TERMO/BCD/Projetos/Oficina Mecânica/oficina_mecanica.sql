@@ -1,7 +1,8 @@
 -- Active: 1788519236873@@127.0.0.1@3308@oficina_mecanica_leo
 create database oficina_mecanica_leo;
-use oficina_mecanica;
-DROP DATABASE OFICINA_MECANICA;
+use oficina_mecanica_leo;
+DROP DATABASE OFICINA_MECANICA_LEO;
+TRUNCATE TABLE CLIENTE;
 
 -- tabelas (cliente, veiculo, funcionario, peças, servicos e ordem_servico)
 
@@ -9,7 +10,7 @@ CREATE TABLE IF NOT EXISTS CLIENTE (
     ID_CLIENTE INT AUTO_INCREMENT PRIMARY KEY,
     NOME VARCHAR(60) NOT NULL,
     CPF CHAR(14) NOT NULL UNIQUE,
-    EMAIL VARCHAR(60), 
+    EMAIL VARCHAR(60) NOT NULL, 
     TELEFONE VARCHAR(13) NOT NULL,
     ENDERECO VARCHAR(80) NOT NULL,
     STATUS_CLIENTE BOOLEAN DEFAULT TRUE
@@ -19,7 +20,7 @@ CREATE TABLE IF NOT EXISTS FUNCIONARIO (
     ID_FUNCIONARIO INT AUTO_INCREMENT PRIMARY KEY,
     NOME VARCHAR(60) NOT NULL,
     CPF CHAR(14) NOT NULL UNIQUE,
-    EMAIL VARCHAR(120), 
+    EMAIL VARCHAR(120) NOT NULL, 
     TELEFONE VARCHAR(13) NOT NULL,
     ENDERECO VARCHAR(80) NOT NULL,
     CARGO VARCHAR(60) NOT NULL,
@@ -33,7 +34,7 @@ CREATE TABLE IF NOT EXISTS VEICULO (
     MODELO VARCHAR(60) NOT NULL,
     MARCA VARCHAR(60) NOT NULL,
     PLACA CHAR(7) NOT NULL UNIQUE,
-    ANO_LANCAMENTO DATE NOT NULL,
+    ANO_LANCAMENTO YEAR NOT NULL,
     CONSTRAINT FK_VEICULO_CLIENTE FOREIGN KEY (ID_CLIENTE) REFERENCES CLIENTE(ID_CLIENTE)
 );
 
@@ -74,16 +75,16 @@ INSERT INTO CLIENTE (NOME, CPF, EMAIL, TELEFONE, ENDERECO, STATUS_CLIENTE) VALUE
 ('Ana Silva', '123.456.789-01', 'ana.silva@email.com', '19 98765-1001', 'Rua das Flores, 100', TRUE),
 ('Bruno Santos', '234.567.890-12', 'bruno.santos@email.com', '19 98765-1002', 'Rua das Palmeiras, 200', TRUE),
 ('Carla Oliveira', '345.678.901-23', 'carla.oliveira@email.com', '19 98765-1003', 'Av. Central, 300', TRUE),
-('Daniel Costa', '456.789.012-34', NULL, '19 98765-1004', 'Rua do Comércio, 400', TRUE),
+('Daniel Costa', '456.789.012-34', 'daniel.costa@email.com', '19 98765-1004', 'Rua do Comércio, 400', TRUE),
 ('Eduarda Souza', '567.890.123-45', 'eduarda.souza@email.com', '19 98765-1005', 'Rua Primavera, 500', TRUE),
-('Felipe Almeida', '678.901.234-56', NULL, '19 98765-1006', 'Rua São Paulo, 600', TRUE),
+('Felipe Almeida', '678.901.234-56', 'felipe.almeida@email.com', '19 98765-1006', 'Rua São Paulo, 600', TRUE),
 ('Gabriela Lima', '789.012.345-67', 'gabriela.lima@email.com', '19 98765-1007', 'Av. Brasil, 700', TRUE),
 ('Henrique Martins', '890.123.456-78', 'henrique.martins@email.com', '19 98765-1008', 'Rua das Acácias, 800', TRUE),
 ('Isabela Rodrigues', '901.234.567-89', 'isabela.rodrigues@email.com', '19 98765-1009', 'Rua das Orquídeas, 900', TRUE),
 ('João Ferreira', '112.345.678-90', 'joao.ferreira@email.com', '19 98765-1010', 'Rua do Sol, 1000', TRUE),
 ('Karen Barbosa', '223.456.789-01', 'karen.barbosa@email.com', '19 98765-1011', 'Rua Azul, 1100', TRUE),
 ('Lucas Ribeiro', '334.567.890-12', 'lucas.ribeiro@email.com', '19 98765-1012', 'Rua Verde, 1200', TRUE),
-('Mariana Gomes', '445.678.901-23', NULL, '19 98765-1013', 'Av. Paulista, 1300', TRUE),
+('Mariana Gomes', '445.678.901-23', 'mariana.gomes@email.com', '19 98765-1013', 'Av. Paulista, 1300', TRUE),
 ('Nicolas Teixeira', '556.789.012-34', 'nicolas.teixeira@email.com', '19 98765-1014', 'Rua das Rosas, 1400', TRUE),
 ('Olivia Mendes', '667.890.123-45', 'olivia.mendes@email.com', '19 98765-1015', 'Rua das Margaridas, 1500', FALSE),
 ('Paulo Carvalho', '778.901.234-56', 'paulo.carvalho@email.com', '19 98765-1016', 'Rua da Liberdade, 1600', TRUE),
@@ -119,26 +120,26 @@ INSERT INTO FUNCIONARIO (NOME, CPF, EMAIL, TELEFONE, ENDERECO, CARGO, SALARIO, S
 SELECT * FROM FUNCIONARIO;
 
 INSERT INTO VEICULO (ID_CLIENTE, MODELO, MARCA, PLACA, ANO_LANCAMENTO) VALUES
-(7, 'Civic', 'Honda', 'ABC1D23', '2020-01-01'),
-(15, 'Corolla', 'Toyota', 'DEF2E34', '2021-01-01'),
-(3, 'Onix', 'Chevrolet', 'GHI3F45', '2019-01-01'),
-(19, 'HB20', 'Hyundai', 'JKL4G56', '2022-01-01'),
-(11, 'Gol', 'Volkswagen', 'MNO5H67', '2018-01-01'),
-(2, 'Argo', 'Fiat', 'PQR6I78', '2020-01-01'),
-(18, 'Ka', 'Ford', 'STU7J89', '2019-01-01'),
-(5, 'T-Cross', 'Volkswagen', 'VWX8K90', '2021-01-01'),
-(13, 'Compass', 'Jeep', 'YZA9L01', '2022-01-01'),
-(1, 'Creta', 'Hyundai', 'BCD0M12', '2020-01-01'),
-(20, 'Kwid', 'Renault', 'EFG1N23', '2019-01-01'),
-(9, 'Virtus', 'Volkswagen', 'HIJ2O34', '2021-01-01'),
-(16, 'Tracker', 'Chevrolet', 'KLM3P45', '2022-01-01'),
-(4, 'City', 'Honda', 'NOP4Q56', '2020-01-01'),
-(12, 'Renegade', 'Jeep', 'QRS5R67', '2018-01-01'),
-(8, 'Pulse', 'Fiat', 'TUV6S78', '2022-01-01'),
-(17, 'Ranger', 'Ford', 'WXY7T89', '2019-01-01'),
-(6, 'S10', 'Chevrolet', 'ZAB8U90', '2021-01-01'),
-(14, 'HR-V', 'Honda', 'CDE9V01', '2020-01-01'),
-(10, 'Taos', 'Volkswagen', 'FGH0W12', '2022-01-01');
+(7, 'Civic', 'Honda', 'ABC1D23', '2020'),
+(15, 'Corolla', 'Toyota', 'DEF2E34', '2021'),
+(3, 'Onix', 'Chevrolet', 'GHI3F45', '2019'),
+(19, 'HB20', 'Hyundai', 'JKL4G56', '2022'),
+(11, 'Gol', 'Volkswagen', 'MNO5H67', '2018'),
+(2, 'Argo', 'Fiat', 'PQR6I78', '2020'),
+(18, 'Ka', 'Ford', 'STU7J89', '2019'),
+(5, 'T-Cross', 'Volkswagen', 'VWX8K90', '2021'),
+(13, 'Compass', 'Jeep', 'YZA9L01', '2022'),
+(1, 'Creta', 'Hyundai', 'BCD0M12', '2020'),
+(20, 'Kwid', 'Renault', 'EFG1N23', '2019'),
+(9, 'Virtus', 'Volkswagen', 'HIJ2O34', '2021'),
+(16, 'Tracker', 'Chevrolet', 'KLM3P45', '2022'),
+(4, 'City', 'Honda', 'NOP4Q56', '2020'),
+(12, 'Renegade', 'Jeep', 'QRS5R67', '2018'),
+(8, 'Pulse', 'Fiat', 'TUV6S78', '2022'),
+(17, 'Ranger', 'Ford', 'WXY7T89', '2019'),
+(6, 'S10', 'Chevrolet', 'ZAB8U90', '2021'),
+(14, 'HR-V', 'Honda', 'CDE9V01', '2020'),
+(10, 'Taos', 'Volkswagen', 'FGH0W12', '2022');
 
 SELECT * FROM VEICULO;
  
@@ -281,9 +282,46 @@ SELECT UPPER(MODELO) AS MODELO_MAIÚSCULO , LOWER(marca) AS marca_minúscula FRO
 SELECT CONCAT(NOME, ' --- ', ENDERECO) AS CLIENTE_E_ENDERECO FROM CLIENTE;
 
 
--- ROUND
-
-
-
 -- COALESCE
 SELECT NOME, COALESCE(EMAIL, 'Não Informado') AS EMAIL FROM CLIENTE;
+
+
+-- COUNT
+SELECT COUNT(*) AS TOTAL_CLIENTE FROM cliente;
+
+
+-- MIN, MAX e AVG
+SELECT MIN(PRECO) AS Servico_mais_barato,
+       MAX(PRECO) AS Servico_mais_caro, 
+       ROUND(AVG(PRECO),2) AS Média_precos_servicos
+FROM SERVICOS;
+
+
+-- INNER JOIN
+SELECT C.NOME, C.CPF, S.TIPO AS SERVICO_ESCOLHIDO, OS.VALOR_TOTAL, OS.FORMA_PAGAMENTO
+FROM CLIENTE AS C
+INNER JOIN ORDEM_SERVICO AS OS
+ON C.ID_CLIENTE = OS.ID_CLIENTE
+INNER JOIN SERVICOS AS S
+ON OS.ID_SERVICO = S.ID_SERVICO
+
+
+-- TRANSACTION, ROLLBACK E SAVEPOINT
+START TRANSACTION;
+UPDATE SERVICOS
+SET PRECO = PRECO * 1.10
+WHERE TIPO = 'Manutenção'
+
+SELECT * FROM SERVICOS;
+
+SAVEPOINT AUMENTO_MANUTENCAO;
+
+UPDATE PECAS
+SET QTD_ESTOQUE = QTD_ESTOQUE + 10
+WHERE QTD_ESTOQUE <= 15;
+
+SELECT * FROM PECAS;
+
+ROLLBACK TO SAVEPOINT AUMENTO_MANUTENCAO;
+ROLLBACK;
+COMMIT;
