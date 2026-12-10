@@ -1,13 +1,33 @@
-const { carregarDados } = require("./aula1");
+const fs = require('node:fs');
+const path = require('node:path');
+// const { salvarMaquinas } = require('./aula4');
+
+const lista = path.join(__dirname, 'maquinas.json');
+
+function carregarDados() {
+    if (!fs.existsSync(lista)) {
+        return []
+    }
+    const texto = fs.readFileSync(lista, 'utf-8');
+    if (!texto.trim()) {
+        return [];
+    }
+    return JSON.parse(texto);
+
+    function salvarMaquinas(maquinas) {
+        fs.writeFileSync(lista, JSON.stringify(maquinas, null, 2), 'utf-8');
+    }
+}
 
 function adicionarMaquinaComValidacao(novaMaquina) {
-    const maquinas = carregarDados;
+    const maquinas = carregarDados();
 
     // Verificar se existe o mesmo ID:
     const idJaExiste = maquinas.some((m) => m.id === novaMaquina.id);
 
     if (idJaExiste) {
         console.error(`[Erro] Operacao cancelada: Ja existe uma maquina com o ID ${novaMaquina.id}.`)
+        return false;
     }
     maquinas.push(novaMaquina);
     salvarMaquinas(maquinas);
