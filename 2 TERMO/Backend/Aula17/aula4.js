@@ -18,7 +18,7 @@ const dadosIniciais = [
     {id: 3, nome: "Prensa 50T", setor: "Estamparia", status: "operacional"},
 ]
 // Chamar a função:
-salvarMaquinas(dadosIniciais);
+// salvarMaquinas(dadosIniciais);
 
 module.exports = {
     salvarMaquinas

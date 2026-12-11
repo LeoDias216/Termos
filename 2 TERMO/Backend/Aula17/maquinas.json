@@ -3,19 +3,19 @@
     "id": 1,
     "nome": "Torno CNC",
     "setor": "Usinagem",
-    "status": "operacional"
+    "status": "manutencao"
   },
   {
     "id": 2,
     "nome": "Fresadora Ferramenteira",
     "setor": "Usinagem",
-    "status": "manutencao"
+    "status": "operacional"
   },
   {
     "id": 3,
     "nome": "Prensa 50T",
-    "setor": "Estamparia",
-    "status": "operacional"
+    "setor": "Estampagem Pesada",
+    "status": "manutencao"
   },
   {
     "id": 5,
